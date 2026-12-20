@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cake Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>📞 Contact Us</h1>
+    <p>We Would Love to Hear From You!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="birthday.html">Birthday</a>
+    <a href="wedding.html">Wedding</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="order.html">Order</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="cakes-section">
+    <h2>Get in Touch 💌</h2>
+
+    <div class="cake-card" style="margin:20px auto;">
+        <p>📧 Email: cakeforever@example.com</p>
+        <p>📞 Phone: +91 7498122363</p>
+        <p>📍 Address: At post-shrirampur,Tal-Shrirampur,Dist-A.nagar, Maharashtra, India</p>
+    </div>
+
+    <form class="shop-form" id="contact-form">
+
+        <label>Your Name</label>
+        <input type="text" name="name" required placeholder="Enter your name">
+
+        <label>Your Email</label>
+        <input type="email" name="email" required placeholder="Enter your email">
+
+        <label>Your Message</label>
+        <textarea name="message" required placeholder="Write your message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <p id="contact-message" style="margin:20px;"></p>
+</section>
+
+<footer><p>© 2026 Cake Forever</p></footer>
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("contact-message").textContent =
+        "Thank you! Your demo message has been received.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

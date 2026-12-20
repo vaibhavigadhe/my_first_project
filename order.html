@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order | Cake Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>📝 Place Your Order</h1>
+    <p>Let Us Make Your Celebration Special!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="birthday.html">Birthday</a>
+    <a href="wedding.html">Wedding</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="order.html">Order</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="cakes-section">
+    <h2>Customer Details 🎂</h2>
+
+    <form class="shop-form" id="order-form">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required placeholder="Enter your full name">
+
+        <label>Mobile Number</label>
+        <input type="tel" name="phone" required
+               pattern="[0-9]{10}" maxlength="10"
+               placeholder="10-digit mobile number">
+
+        <label>Delivery Address</label>
+        <textarea name="address" required placeholder="Enter delivery address"></textarea>
+
+        <label>Delivery Date</label>
+        <input type="date" name="date" required>
+
+        <label>Payment Method</label>
+        <select name="payment" required>
+            <option value="">Select payment method</option>
+            <option value="COD">Cash on Delivery</option>
+            <option value="Demo Online Payment">Online Payment (Demo)</option>
+        </select>
+
+        <button type="submit">Confirm Order</button>
+
+    </form>
+
+    <div id="order-message" style="margin:20px;"></div>
+</section>
+
+<footer><p>© 2026 Cake Forever</p></footer>
+
+<script src="script.js"></script>
+
+<script>
+document.getElementById("order-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const cart = JSON.parse(localStorage.getItem("cakeCart") || "[]");
+
+    if (cart.length === 0) {
+        document.getElementById("order-message").textContent =
+            "Please add a cake to your cart before placing an order.";
+        return;
+    }
+
+    const formData = new FormData(this);
+    const customer = Object.fromEntries(formData.entries());
+
+    const total = cart.reduce(
+        (sum, cake) => sum + cake.price * cake.quantity, 0
+    );
+
+    const order = {
+        customer: customer,
+        cakes: cart,
+        total: total,
+        orderDate: new Date().toLocaleString()
+    };
+
+    const orders = JSON.parse(localStorage.getItem("cakeOrders") || "[]");
+    orders.push(order);
+
+    localStorage.setItem("cakeOrders", JSON.stringify(orders));
+    localStorage.removeItem("cakeCart");
+
+    document.getElementById("order-message").innerHTML =
+        "<h3>🎉 Thank You for Your Order!</h3>" +
+        "<p>Your demo order has been saved in this browser.</p>" +
+        "<p>Total Amount: ₹" + total + "</p>";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

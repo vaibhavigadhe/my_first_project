@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Cakes | Cake Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>💍 Wedding Cakes</h1>
+    <p>A Sweet Beginning to Forever</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="birthday.html">Birthday</a>
+    <a href="wedding.html">Wedding</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="order.html">Order</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="cakes-section">
+    <h2>Wedding Cake Collection 💖</h2>
+
+    <div class="cake-container">
+        <div class="cake-card">
+            <img src="image/cake1.jpg" alt="Elegant Wedding Cake">
+            <h3>Elegant Wedding Cake</h3>
+            <p>Beautiful cake for your special day.</p>
+            <p class="price">₹2499</p>
+            <button onclick="addToCart('Elegant Wedding Cake',2499)">Add to Cart</button>
+        </div>
+
+        <div class="cake-card">
+            <img src="image/cake2.jpg" alt="Classic Wedding Cake">
+            <h3>Classic Wedding Cake</h3>
+            <p>Elegant design with delicious flavour.</p>
+            <p class="price">₹2999</p>
+            <button onclick="addToCart('Classic Wedding Cake',2999)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<footer><p>© 2026 Cake Forever</p></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+5. Custom Cakes Page — custom.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Cakes | Cake Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎨 Custom Cakes</h1>
+    <p>Your Ideas, Our Delicious Creations!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="birthday.html">Birthday</a>
+    <a href="wedding.html">Wedding</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="order.html">Order</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="cakes-section">
+    <h2>Create Your Dream Cake 🎂</h2>
+
+    <form class="shop-form" action="order.html" method="get">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Cake Flavour</label>
+        <select name="flavour" required>
+            <option value="">Choose flavour</option>
+            <option>Chocolate</option>
+            <option>Vanilla</option>
+            <option>Strawberry</option>
+            <option>Black Forest</option>
+        </select>
+
+        <label>Cake Size</label>
+        <select name="size" required>
+            <option value="">Choose size</option>
+            <option>Half Kg</option>
+            <option>1 Kg</option>
+            <option>2 Kg</option>
+        </select>
+
+        <label>Custom Design Details</label>
+        <textarea name="design" placeholder="Describe your cake design"></textarea>
+
+        <button type="submit">Continue to Order</button>
+    </form>
+</section>
+
+<footer><p>© 2026 Cake Forever</p></footer>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Cake Forever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛒 Your Shopping Cart</h1>
+    <p>Your Favourite Cakes in One Place!</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="birthday.html">Birthday</a>
+    <a href="wedding.html">Wedding</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="order.html">Order</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="cakes-section">
+    <h2>Selected Cakes 🎂</h2>
+
+    <div id="cart-items"></div>
+
+    <h3 id="cart-total" style="margin:25px;"></h3>
+
+    <button onclick="clearCart()">Clear Cart</button>
+
+    <br><br>
+
+    <a href="cakes.html" class="btn">Continue Shopping</a>
+    <a href="order.html" class="btn">Proceed to Order</a>
+</section>
+
+<footer><p>© 2026 Cake Forever</p></footer>
+
+<script src="script.js"></script>
+
+<script>
+function displayCart() {
+    const cart = JSON.parse(localStorage.getItem("cakeCart") || "[]");
+    const container = document.getElementById("cart-items");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty! 🎂</p>";
+    }
+
+    cart.forEach((cake, index) => {
+        const subtotal = cake.price * cake.quantity;
+        total += subtotal;
+
+        container.innerHTML += `
+            <div class="cake-card" style="margin:15px auto;">
+                <h3>${cake.name}</h3>
+                <p>Price: ₹${cake.price}</p>
+                <p>Quantity: ${cake.quantity}</p>
+                <p>Subtotal: ₹${subtotal}</p>
+                <button onclick="removeCake(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("cart-total").textContent =
+        "Total: ₹" + total;
+}
+
+function removeCake(index) {
+    const cart = JSON.parse(localStorage.getItem("cakeCart") || "[]");
+    cart.splice(index, 1);
+    localStorage.setItem("cakeCart", JSON.stringify(cart));
+    displayCart();
+}
+
+function clearCart() {
+    localStorage.removeItem("cakeCart");
+    displayCart();
+}
+
+displayCart();
+</script>
+
+</body>
+</html>
